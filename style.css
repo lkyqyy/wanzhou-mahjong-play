@@ -948,6 +948,8 @@ button{user-select:none;-webkit-user-select:none}
 :root{--tiles:url("tiles-de4db063afb5.webp");
 --felt:url("felt-f6e621c4f201.webp");}
 #home .riverbank,.portrait .landscape{background-color:#143e38;background-image:url("riverbank-9c43548ebd06.webp"),var(--river-preview,none)}
+html.wait-river #home .riverbank,html.wait-river .portrait .landscape{background-image:var(--river-preview,none)}
+html.wait-felt{--felt:none}
 /* Seat thumbnails */
 .round .portrait .landscape:not(.landscape-3){background-image:url("seats-e2144a602b7d.png")}
 
