@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>万州幺鸡麻将 · 亲友房</title><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b3b32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="万州麻将">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css?v=d25d878ff1dd"><link rel="manifest" href="manifest.webmanifest"></head>
+<body><main id="app"><section style="display:grid;height:100%;place-content:center;text-align:center;color:#ffe2b1;background:#093a32"><h1>万州幺鸡麻将</h1><p>正在准备牌桌…</p><button onclick="location.reload()">重新加载</button><small>若长时间没有进入，请用 Safari 或系统浏览器打开</small></section></main><dialog id="panel"></dialog><div id="toast"></div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+ <defs>
+  <!-- Combine pigment and opacity so the ivory parts inside rings also catch light. -->
+  <filter id="inlay" filterUnits="userSpaceOnUse" x="-4" y="-4" width="108" height="142" color-interpolation-filters="sRGB">
+   <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.55 -1.25 -.2 1.62 0" result="ink"/>
+   <feGaussianBlur in="ink" stdDeviation=".27" result="edge"/>
+   <feOffset in="edge" dx=".35" dy=".87" result="low"/>
+   <feOffset in="edge" dx="-.35" dy="-.87" result="high"/>
+   <feComposite in="high" in2="low" operator="out" result="shadeMask"/>
+   <feComposite in="low" in2="high" operator="out" result="lightMask"/>
+   <feFlood flood-color="#250e02" flood-opacity=".39"/>
+   <feComposite in2="shadeMask" operator="in" result="shade"/>
+   <feFlood flood-color="#fff9e5" flood-opacity=".4"/>
+   <feComposite in2="lightMask" operator="in" result="light"/>
+   <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="light"/></feMerge>
+  </filter>
+ </defs>
+</svg>
+<script>
+const webPrefs=(()=>{try{const s=window.localStorage;s.setItem('wzTest','1');s.removeItem('wzTest');return s}catch{return {removeItem(k){delete this[k]}}}})()
+function requestSignal(ms){
+ if(window.AbortSignal?.timeout)return AbortSignal.timeout(ms)
+ if(!window.AbortController)return undefined
+ const ac=new AbortController();setTimeout(()=>ac.abort(),ms);return ac.signal
+}
+</script><script src="game.js?v=d25d878ff1dd"></script><script async src="clips.js?v=d25d878ff1dd"></script><script src="sound.js?v=d25d878ff1dd"></script><script src="app.js?v=d25d878ff1dd"></script></body></html>
